@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Road Tribe</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div id="container">
+    <strong class="capitalize">{{ folder === 'map' ? 'Live GPS Location' : 'Welcome, Rider' }}</strong>
+
+    <!-- GPS Map Section -->
+    <div *ngIf="folder === 'map'">
+      <div *ngIf="loading" style="text-align: center; padding: 20px;">
+        <ion-spinner></ion-spinner>
+        <p>Getting your location...</p>
+      </div>
+
+      <div *ngIf="!loading && location">
+        <ion-card>
+          <ion-card-content>
+            <h2 style="margin-top: 0;">📍 Current Location</h2>
+
+            <div style="background: #f4f4f4; padding: 15px; border-radius: 8px; margin: 10px 0;">
+              <div style="margin: 10px 0;">
+                <strong>Latitude:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.latitude.toFixed(6) }}</p>
+              </div>
+              <div style="margin: 10px 0;">
+                <strong>Longitude:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.longitude.toFixed(6) }}</p>
+              </div>
+              <div style="margin: 10px 0;">
+                <strong>📐 Accuracy:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.accuracy.toFixed(2) }} meters</p>
+              </div>
+              <div style="margin: 10px 0;">
+                <strong>⛰️ Altitude:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.altitude ? (location.altitude.toFixed(2) + ' meters') : 'N/A' }}</p>
+              </div>
+              <div style="margin: 10px 0;">
+                <strong>🏍️ Speed:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.speed ? (location.speed.toFixed(2) + ' m/s') : '0 m/s' }}</p>
+              </div>
+              <div style="margin: 10px 0;">
+                <strong>🧭 Heading:</strong>
+                <p style="margin: 5px 0; font-size: 14px;">{{ location.heading ? (location.heading.toFixed(2) + '°') : 'N/A' }}</p>
+              </div>
+            </div>
+
+            <p style="font-size: 12px; color: #666; margin-top: 10px;">
+              ⏱️ Last Updated: {{ (location.timestamp | date:'medium') }}
+            </p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-button color="primary" expand="block" shape="round" (click)="initializeGPS()">
+          🔄 Refresh Location
+        </ion-button>
+      </div>
+
+      <div *ngIf="!loading && !location">
+        <p style="color: #999;">Unable to get GPS location. Please enable location services.</p>
+      </div>
+    </div>
+
+    <!-- Default Welcome Section -->
+    <div *ngIf="folder !== 'map'">
+      <p>Ready to hit the road with the Tribe?</p>
+
+      <ion-button color="secondary" expand="block" shape="round">
+        <ion-icon slot="start" name="map-outline"></ion-icon>
+        View Live Map
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

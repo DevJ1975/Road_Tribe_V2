@@ -1,0 +1,7 @@
+{
+  "name": "road-tribe",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
