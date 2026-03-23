@@ -1,0 +1,58 @@
+<div class="post-card">
+  <!-- Author row -->
+  <div class="author-row">
+    <!-- Avatar: show image if available, otherwise show initial -->
+    <div class="avatar">
+      <img *ngIf="post.authorAvatar" [src]="post.authorAvatar" [alt]="post.authorName"
+           (error)="$any($event.target).style.display='none'">
+      <span class="avatar-initial">{{ avatarInitial }}</span>
+    </div>
+
+    <div class="author-info">
+      <span class="author-name">{{ post.authorName }}</span>
+      <span class="author-meta">{{ post.authorUsername }} &bull; {{ post.timeAgo }}</span>
+    </div>
+  </div>
+
+  <!-- Post body -->
+  <p class="post-content">{{ post.content }}</p>
+
+  <!-- Ride stats strip — only shown when the post includes ride data -->
+  <div class="ride-stats-strip" *ngIf="post.rideStats">
+    <div class="stats-header">
+      <ion-icon name="location-outline"></ion-icon>
+      <span>Ride Stats</span>
+    </div>
+    <div class="stats-row">
+      <span>
+        <ion-icon name="location-outline"></ion-icon>
+        {{ post.rideStats.distance }} miles
+      </span>
+      <span>
+        <ion-icon name="time-outline"></ion-icon>
+        {{ post.rideStats.duration }}
+      </span>
+      <span>
+        <ion-icon name="navigate-outline"></ion-icon>
+        {{ post.rideStats.routeName }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Post image — only shown when imageUrl exists -->
+  <div class="post-image-wrap" *ngIf="post.imageUrl">
+    <img [src]="post.imageUrl" [alt]="post.authorName + ' ride photo'" class="post-image">
+  </div>
+
+  <!-- Action row -->
+  <div class="action-row">
+    <button class="action-btn">
+      <ion-icon name="heart-outline"></ion-icon>
+      <span>{{ post.likes }}</span>
+    </button>
+    <button class="action-btn">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <span>{{ post.comments }}</span>
+    </button>
+  </div>
+</div>

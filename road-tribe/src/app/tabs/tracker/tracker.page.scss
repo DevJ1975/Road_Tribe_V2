@@ -1,0 +1,111 @@
+.page-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Map Placeholder ──────────────────────────────────────────
+.map-placeholder {
+  background: #e8ecef;
+  border-radius: 16px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.map-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-icon {
+  font-size: 40px;
+  color: #9ca3af;
+}
+
+.map-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.map-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+// ── Stats Grid ───────────────────────────────────────────────
+.tracker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tracker-stat {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon { font-size: 20px; }
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stat-value-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1;
+
+  &.duration {
+    font-size: 20px;
+  }
+}
+
+.stat-unit {
+  font-size: 13px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+// ── CTA ──────────────────────────────────────────────────────
+.cta-wrap {
+  padding-bottom: 8px;
+}
+
+.ride-btn {
+  --border-radius: 14px;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}

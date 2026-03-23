@@ -1,0 +1,22 @@
+<div class="maintenance-item" [class.overdue]="item.isDue">
+  <!-- Name + status icon -->
+  <div class="item-left">
+    <div class="item-name-row">
+      <span class="item-name">{{ item.name }}</span>
+      <!-- Green check = good; Red alert = overdue -->
+      <ion-icon
+        [name]="item.isDue ? 'alert-circle' : 'checkmark-circle'"
+        [class]="item.isDue ? 'icon-overdue' : 'icon-ok'">
+      </ion-icon>
+    </div>
+    <span class="last-done">Last done: {{ item.lastDoneDate | date:'MMM d, yyyy' }}</span>
+  </div>
+
+  <!-- Miles until due -->
+  <div class="item-right">
+    <span class="miles" [class.overdue-text]="item.isDue">
+      {{ item.isDue ? 'Overdue' : (item.milesUntilDue | number) + ' mi' }}
+    </span>
+    <span class="miles-label">{{ item.isDue ? '' : 'until due' }}</span>
+  </div>
+</div>

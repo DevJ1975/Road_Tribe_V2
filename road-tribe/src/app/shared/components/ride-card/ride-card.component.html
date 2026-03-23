@@ -1,0 +1,14 @@
+<div class="ride-card">
+  <div class="ride-left">
+    <h3 class="ride-title">{{ ride.title }}</h3>
+    <div class="ride-date">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <span>{{ ride.date | date:'MMM d, yyyy' }}</span>
+    </div>
+  </div>
+
+  <div class="ride-right">
+    <span class="ride-distance text-accent">{{ ride.distance }} miles</span>
+    <span class="ride-meta">{{ ride.duration }} &bull; {{ ride.avgSpeed }} mph</span>
+  </div>
+</div>

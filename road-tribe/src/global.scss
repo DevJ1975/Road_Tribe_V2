@@ -1,38 +1,128 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional Ionic utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* Leaflet (used on Tracker screen for the map) */
 @import 'leaflet/dist/leaflet.css';
+
+/* ============================================================
+   Road Tribe Global Styles
+   ============================================================
+   Global rules that apply across every screen.
+   For per-page styles use the page's own .scss file.
+   For design tokens (colors, spacing) see theme/variables.scss.
+   ============================================================ */
+
+// Smooth scrolling on all scroll containers
+ion-content {
+  --background: #f2f2f7;
+}
+
+// Toolbar stays dark
+ion-header ion-toolbar {
+  --background: #1a1a1a;
+  --color: #ffffff;
+  --border-width: 0;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+// Tab bar
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  height: 60px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color:          #9ca3af;
+  --color-selected: #e8450a;
+  font-size: 10px;
+  font-weight: 500;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+// Card defaults
+ion-card {
+  --background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin: 0;
+}
+
+// Orange primary button
+ion-button[color="secondary"] {
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(232, 69, 10, 0.35);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+// Chip / badge shared style
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  &.highway  { background: #dbeafe; color: #1d4ed8; }
+  &.city     { background: #f3e8ff; color: #7c3aed; }
+  &.mountain { background: #d1fae5; color: #065f46; }
+  &.scenic   { background: #fef3c7; color: #92400e; }
+}
+
+// Accent orange text utility
+.text-accent { color: #e8450a; }
+.text-muted  { color: #6b7280; }
+.text-success { color: #22c55e; }
+
+// Section header row
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .view-all {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+
+// Page inner padding wrapper
+.page-content {
+  padding: 16px;
+}

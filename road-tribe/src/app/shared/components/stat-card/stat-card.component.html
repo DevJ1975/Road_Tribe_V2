@@ -1,0 +1,15 @@
+<div class="stat-card">
+  <!-- Icon bubble -->
+  <div class="icon-wrap" [style.background]="iconColor + '1a'">
+    <ion-icon [name]="icon" [style.color]="iconColor"></ion-icon>
+  </div>
+
+  <!-- Text area -->
+  <div class="text">
+    <span class="label">{{ label }}</span>
+    <div class="value-row">
+      <span class="value">{{ value }}</span>
+      <span class="unit" *ngIf="unit">{{ unit }}</span>
+    </div>
+  </div>
+</div>

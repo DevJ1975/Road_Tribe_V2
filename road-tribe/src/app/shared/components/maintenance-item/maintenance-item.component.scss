@@ -1,0 +1,73 @@
+.maintenance-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &.overdue {
+    // subtle red tint on the left border for overdue items
+    border-left: 3px solid #ef4444;
+    padding-left: 10px;
+    margin-left: -10px;
+  }
+}
+
+.item-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.icon-ok {
+  font-size: 18px;
+  color: #22c55e;
+}
+
+.icon-overdue {
+  font-size: 18px;
+  color: #ef4444;
+}
+
+.last-done {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.miles {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e8450a;
+
+  &.overdue-text {
+    color: #ef4444;
+  }
+}
+
+.miles-label {
+  font-size: 11px;
+  color: #6b7280;
+}

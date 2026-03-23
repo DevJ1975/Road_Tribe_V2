@@ -1,0 +1,63 @@
+<!-- History Page -->
+<ion-header [translucent]="false">
+  <ion-toolbar>
+    <ion-title>Road Tribe</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="page-content">
+
+    <!-- ── Summary Stats ───────────────────────────────────── -->
+    <div class="summary-row">
+      <div class="summary-stat">
+        <span class="summary-value">{{ summaryStats.totalRides }}</span>
+        <span class="summary-label">Total Rides</span>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-value">{{ summaryStats.totalMiles }}</span>
+        <span class="summary-label">Miles</span>
+      </div>
+      <div class="summary-stat">
+        <span class="summary-value">{{ summaryStats.avgSpeed }}</span>
+        <span class="summary-label">Avg Speed</span>
+      </div>
+    </div>
+
+    <!-- ── Filter Chips ────────────────────────────────────── -->
+    <div class="filter-section">
+      <div class="filter-label">
+        <ion-icon name="filter-outline"></ion-icon>
+        <span>Filter by type</span>
+      </div>
+      <div class="filter-chips">
+        <!--
+          *ngFor loops through the filter options.
+          [class.active] adds the active class when this chip is selected.
+          (click) calls onFilterChange() when tapped.
+        -->
+        <button
+          *ngFor="let f of filters"
+          class="chip"
+          [class.active]="activeFilter === f.value"
+          (click)="onFilterChange(f.value)">
+          {{ f.label }}
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Ride List ────────────────────────────────────────── -->
+    <div class="ride-list">
+      <app-ride-history-card
+        *ngFor="let ride of rides"
+        [ride]="ride">
+      </app-ride-history-card>
+
+      <!-- Empty state when no rides match the filter -->
+      <div class="empty-state" *ngIf="rides.length === 0">
+        <p>No {{ activeFilter === 'all' ? '' : activeFilter }} rides recorded yet.</p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

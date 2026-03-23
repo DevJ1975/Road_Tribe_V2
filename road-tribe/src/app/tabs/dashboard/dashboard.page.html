@@ -1,0 +1,76 @@
+<!-- Dashboard Page -->
+<ion-header [translucent]="false">
+  <ion-toolbar>
+    <ion-title>Road Tribe</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="page-content">
+
+    <!-- ── Hero Banner ─────────────────────────────────────── -->
+    <div class="hero-banner">
+      <img src="assets/images/banners/dashboard-hero.jpg"
+           alt="Motorcycle on the road"
+           class="hero-img">
+      <div class="hero-overlay">
+        <h1 class="hero-title">Ready to Ride?</h1>
+        <ion-button color="secondary" class="hero-btn" size="default">
+          <ion-icon slot="start" name="play-circle-outline"></ion-icon>
+          Start New Ride
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- ── Stats Grid ──────────────────────────────────────── -->
+    <!-- *ngIf ensures the grid only renders once data has loaded -->
+    <div class="stats-grid" *ngIf="stats">
+      <app-stat-card
+        label="Total Distance"
+        [value]="fmt(stats.totalDistance)"
+        unit="miles"
+        icon="location-outline"
+        iconColor="#6366f1">
+      </app-stat-card>
+
+      <app-stat-card
+        label="Total Rides"
+        [value]="stats.totalRides"
+        unit="rides"
+        icon="trending-up-outline"
+        iconColor="#22c55e">
+      </app-stat-card>
+
+      <app-stat-card
+        label="Riding Time"
+        [value]="stats.ridingTime"
+        unit="hours"
+        icon="time-outline"
+        iconColor="#8b5cf6">
+      </app-stat-card>
+
+      <app-stat-card
+        label="Avg Speed"
+        [value]="stats.avgSpeed"
+        unit="mph"
+        icon="speedometer-outline"
+        iconColor="#e8450a">
+      </app-stat-card>
+    </div>
+
+    <!-- ── Recent Rides ────────────────────────────────────── -->
+    <div class="section-card" *ngIf="recentRides.length">
+      <div class="section-header">
+        <h2>Recent Rides</h2>
+        <span class="view-all">View All</span>
+      </div>
+
+      <!-- *ngFor loops through each ride and renders a RideCard -->
+      <app-ride-card
+        *ngFor="let ride of recentRides"
+        [ride]="ride">
+      </app-ride-card>
+    </div>
+
+  </div>
+</ion-content>

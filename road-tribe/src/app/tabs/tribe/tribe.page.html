@@ -1,0 +1,41 @@
+<!-- Tribe Feed Page -->
+<ion-header [translucent]="false">
+  <ion-toolbar>
+    <ion-title>Road Tribe</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="page-content">
+
+    <!-- ── Post Composer ───────────────────────────────────── -->
+    <div class="composer-card">
+      <ion-textarea
+        [(ngModel)]="newPostText"
+        placeholder="Share your ride story with the tribe..."
+        class="composer-textarea"
+        [autoGrow]="true"
+        rows="3">
+      </ion-textarea>
+
+      <div class="composer-actions">
+        <button class="photo-btn">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>Photo</span>
+        </button>
+        <ion-button color="secondary" size="small" (click)="onPost()" class="post-btn">
+          <ion-icon slot="start" name="send-outline"></ion-icon>
+          Post
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- ── Feed ────────────────────────────────────────────── -->
+    <!-- *ngFor renders one FeedPostCard for each post in the array -->
+    <app-feed-post-card
+      *ngFor="let post of posts"
+      [post]="post">
+    </app-feed-post-card>
+
+  </div>
+</ion-content>

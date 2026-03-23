@@ -1,0 +1,146 @@
+.post-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+// --- Author ---
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+
+.avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e8450a;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatar-initial {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 0;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.author-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.author-meta {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+// --- Content ---
+.post-content {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1a1a1a;
+  margin: 0;
+  padding: 0 16px 12px;
+}
+
+// --- Ride Stats Strip ---
+.ride-stats-strip {
+  margin: 0 16px 12px;
+  background: #fff8f5;
+  border: 1px solid #fde8df;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.stats-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e8450a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+
+  ion-icon { font-size: 13px; }
+}
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+
+    ion-icon { font-size: 13px; color: #9ca3af; }
+  }
+}
+
+// --- Post Image ---
+.post-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+// --- Actions ---
+.action-row {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px 14px;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+
+  ion-icon { font-size: 18px; }
+
+  &:active { color: #e8450a; }
+}

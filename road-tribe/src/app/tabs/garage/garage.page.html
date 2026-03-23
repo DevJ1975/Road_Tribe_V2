@@ -1,0 +1,75 @@
+<!-- Garage Page -->
+<ion-header [translucent]="false">
+  <ion-toolbar>
+    <ion-title>Road Tribe</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="motorcycle">
+  <div class="page-content">
+
+    <!-- ── Bike Card ──────────────────────────────────────── -->
+    <div class="bike-card">
+      <!-- Banner image -->
+      <div class="bike-banner">
+        <img
+          [src]="motorcycle.imageUrl"
+          [alt]="motorcycle.year + ' ' + motorcycle.make + ' ' + motorcycle.model"
+          class="bike-banner-img">
+      </div>
+
+      <!-- Bike details -->
+      <div class="bike-details">
+        <div class="bike-header">
+          <div class="bike-name-wrap">
+            <h2 class="bike-year-make">{{ motorcycle.year }} {{ motorcycle.make }}</h2>
+            <h3 class="bike-model">{{ motorcycle.model }}</h3>
+            <span class="color-badge">{{ motorcycle.color }}</span>
+          </div>
+          <button class="edit-btn" (click)="onEdit()">
+            <ion-icon name="build-outline"></ion-icon>
+            Edit
+          </button>
+        </div>
+
+        <!-- Mileage + Year row -->
+        <div class="bike-stats-row">
+          <div class="bike-stat">
+            <div class="bike-stat-icon" style="background: rgba(232,69,10,0.12)">
+              <ion-icon name="speedometer-outline" style="color:#e8450a"></ion-icon>
+            </div>
+            <div>
+              <span class="bike-stat-label">Mileage</span>
+              <span class="bike-stat-value">{{ motorcycle.mileage | number }} mi</span>
+            </div>
+          </div>
+
+          <div class="bike-stat">
+            <div class="bike-stat-icon" style="background: rgba(99,102,241,0.12)">
+              <ion-icon name="calendar-outline" style="color:#6366f1"></ion-icon>
+            </div>
+            <div>
+              <span class="bike-stat-label">Year</span>
+              <span class="bike-stat-value">{{ motorcycle.year }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Maintenance Schedule ────────────────────────────── -->
+    <div class="maintenance-card">
+      <div class="section-header-row">
+        <ion-icon name="build-outline" class="section-icon"></ion-icon>
+        <h2>Maintenance Schedule</h2>
+      </div>
+
+      <!-- *ngFor renders one MaintenanceItem component per entry -->
+      <app-maintenance-item
+        *ngFor="let item of motorcycle.maintenanceItems"
+        [item]="item">
+      </app-maintenance-item>
+    </div>
+
+  </div>
+</ion-content>

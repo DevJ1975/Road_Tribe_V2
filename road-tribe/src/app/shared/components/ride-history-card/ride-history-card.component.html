@@ -1,0 +1,40 @@
+<div class="history-card">
+  <!-- Header row -->
+  <div class="card-header">
+    <div class="title-row">
+      <h3 class="ride-title">{{ ride.title }}</h3>
+      <span class="type-badge {{ ride.type }}">{{ ride.type }}</span>
+    </div>
+    <ion-icon name="chevron-forward-outline" class="chevron"></ion-icon>
+  </div>
+
+  <!-- Date -->
+  <div class="ride-date">
+    <ion-icon name="calendar-outline"></ion-icon>
+    <span>{{ ride.date | date:'MMM d, yyyy' }}</span>
+  </div>
+
+  <!-- Stats grid -->
+  <div class="stats-grid">
+    <div class="stat-item">
+      <ion-icon name="location-outline"></ion-icon>
+      <span class="stat-label">Distance:</span>
+      <span class="stat-value">{{ ride.distance }} mi</span>
+    </div>
+    <div class="stat-item">
+      <ion-icon name="time-outline"></ion-icon>
+      <span class="stat-label">Time:</span>
+      <span class="stat-value">{{ ride.duration }}</span>
+    </div>
+    <div class="stat-item">
+      <ion-icon name="speedometer-outline"></ion-icon>
+      <span class="stat-label">Avg:</span>
+      <span class="stat-value">{{ ride.avgSpeed }} mph</span>
+    </div>
+    <div class="stat-item">
+      <ion-icon name="speedometer-outline"></ion-icon>
+      <span class="stat-label">Max:</span>
+      <span class="stat-value">{{ ride.maxSpeed }} mph</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<!-- ion-tabs is the Ionic shell that manages tab switching.
+     The <ion-router-outlet> inside it renders the active tab page. -->
+<ion-tabs>
+
+  <!-- Bottom tab bar — always visible -->
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="dashboard" href="/tabs/dashboard">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Dashboard</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="tribe" href="/tabs/tribe">
+      <ion-icon name="people-outline"></ion-icon>
+      <ion-label>Tribe</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="tracker" href="/tabs/tracker">
+      <ion-icon name="location-outline"></ion-icon>
+      <ion-label>Tracker</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="history" href="/tabs/history">
+      <ion-icon name="time-outline"></ion-icon>
+      <ion-label>History</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="garage" href="/tabs/garage">
+      <ion-icon name="bicycle-outline"></ion-icon>
+      <ion-label>Garage</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+
+</ion-tabs>
