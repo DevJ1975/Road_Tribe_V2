@@ -2,12 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CAPACITOR_DEBUG</key>
+	<key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>road-tribe</string>
+	<string>Road Tribe</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -28,15 +28,9 @@
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
-	<key>UIRequiredDeviceCapabilities</key>
-	<array>
-		<string>armv7</string>
-	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
@@ -47,5 +41,51 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
+
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Road Tribe uses your location to share your position with your tribe on the live map.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Road Tribe keeps location updates flowing in the background so your tribe sees you while you ride.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Road Tribe keeps location updates flowing in the background so your tribe sees you while you ride.</string>
+
+	<key>NSMotionUsageDescription</key>
+	<string>Road Tribe uses motion sensors to track distance, speed and elevation gain on your rides.</string>
+
+	<key>NSCameraUsageDescription</key>
+	<string>Road Tribe uses the camera to attach photos to ride reports and tribe chats.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Road Tribe lets you pick photos from your library to share with your tribe.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Road Tribe saves shared route maps and photos to your library when you choose to.</string>
+
+	<key>NSContactsUsageDescription</key>
+	<string>Road Tribe uses contacts to help you invite friends to your tribe.</string>
+
+	<key>NSFaceIDUsageDescription</key>
+	<string>Road Tribe uses Face ID to unlock your saved tribe credentials.</string>
+
+	<key>NSSiriUsageDescription</key>
+	<string>Road Tribe uses Siri to share your location and start rides hands-free.</string>
+
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>remote-notification</string>
+		<string>fetch</string>
+	</array>
+
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+		<string>sms</string>
+		<string>mailto</string>
+		<string>maps</string>
+		<string>comgooglemaps</string>
+		<string>waze</string>
+	</array>
+
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
